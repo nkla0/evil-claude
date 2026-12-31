@@ -1,0 +1,6 @@
+node_modules/
+out/
+dist/
+build/dictate
+.DS_Store
+.live-preview/

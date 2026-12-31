@@ -1,0 +1,6 @@
+.clawd { position: absolute; right: 12px; bottom: 100%; pointer-events: none; z-index: 1; }
+.composer-stack { position: relative; }
+/* Room for him under the last line of the conversation. */
+.main:has(.composer-stack > .clawd) .transcript { padding-bottom: 52px; }
+.clawd-preview { position: relative; margin-top: 82px; border-top: 1px solid var(--set-line); }
+.clawd-preview .clawd { right: 0; }

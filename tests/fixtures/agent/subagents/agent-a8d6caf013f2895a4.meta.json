@@ -1,0 +1,1 @@
+{"agentType": "general-purpose", "isBuiltIn": true, "description": "Run python one-liner", "toolUseId": "toolu_01Uot695aA6uanGwWrHcE5zy", "spawnDepth": 1, "requestShape": "foreground", "requestNonInteractive": true, "model": "haiku", "pickedEffortModel": "claude-haiku-5-5", "finished": true}
