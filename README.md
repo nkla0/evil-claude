@@ -47,22 +47,41 @@ API-price cost per chat and per reply, a warning when you're on pace to hit a li
 
 ## Install
 
-Needs an Apple silicon Mac and Claude Code installed and signed in.
+Needs an Apple silicon Mac and Claude Code installed and signed in. These install to `~/Applications`, which needs no admin password. If you already have Evil Claude there, quit it and move it to the Trash first.
 
-1. Download the `.dmg` from [Releases](../../releases) and drag **Evil Claude** to Applications.
-2. The app isn't notarized by Apple, so macOS blocks it the first time. Open **System Settings › Privacy & Security** and click **Open Anyway**.
+### Option 1: download the app
 
-It runs your own Claude Code and reads your chats from `~/.claude`. Usage counts against your own account.
-
-## Build from source
-
-Needs Node and the Xcode command line tools.
+Paste into Terminal:
 
 ```sh
-npm install
-npm test
-npm run package   # builds dist/Evil Claude-darwin-arm64/Evil Claude.app
+curl -fL -o /tmp/EvilClaude.dmg https://github.com/nkla0/evil-claude/releases/download/v0.1.0/Evil-Claude-0.1.0-arm64.dmg
+hdiutil attach -nobrowse -quiet -mountpoint /tmp/EvilClaude /tmp/EvilClaude.dmg
+mkdir -p ~/Applications
+ditto "/tmp/EvilClaude/Evil Claude.app" ~/Applications/"Evil Claude.app"
+hdiutil detach -quiet /tmp/EvilClaude
+rm /tmp/EvilClaude.dmg
+open ~/Applications/"Evil Claude.app"
 ```
+
+Or download the `.dmg` from [Releases](../../releases) in your browser and drag **Evil Claude** to Applications. The app isn't notarized by Apple, so macOS blocks a browser download the first time: open **System Settings › Privacy & Security** and click **Open Anyway**.
+
+### Option 2: build from source
+
+Needs Git, Node.js with npm, and the Xcode command line tools (`xcode-select --install`).
+
+```sh
+git clone https://github.com/nkla0/evil-claude.git
+cd evil-claude
+npm ci
+npm run package
+mkdir -p ~/Applications
+ditto "dist/Evil Claude-darwin-arm64/Evil Claude.app" ~/Applications/"Evil Claude.app"
+open ~/Applications/"Evil Claude.app"
+```
+
+Run the tests with `npm test`.
+
+It runs your own Claude Code and reads your chats from `~/.claude`. Usage counts against your own account.
 
 ## Credits
 
